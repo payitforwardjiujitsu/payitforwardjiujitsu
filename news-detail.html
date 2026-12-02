@@ -180,7 +180,7 @@
 
   </div>
 
-  <script src="news-data.js?v=20261104"></script>
+  <script src="news-data.js?v=20261202"></script>
   <script>
     // ===== ハンバーガー =====
     var ham = document.getElementById('hamburger');
@@ -228,7 +228,9 @@
       if (item.links && item.links.length) {
         var parts = [];
         for (var j = 0; j < item.links.length; j++) {
-          parts.push('<a href="' + item.links[j].href + '" class="btn-primary">' + item.links[j].label +
+          // 外部サイトへのリンクは別タブで開く
+          var ext = /^https?:\/\//.test(item.links[j].href) ? ' target="_blank" rel="noopener"' : '';
+          parts.push('<a href="' + item.links[j].href + '"' + ext + ' class="btn-primary">' + item.links[j].label +
             '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>');
         }
         linkHtml = '<div class="detail-cta">' + parts.join('') + '</div>';
